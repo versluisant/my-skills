@@ -44,6 +44,7 @@ Part 3: the spec
 
 8. Write the spec for the scope that is left: operations in plain words, with rules, edge cases and errors for each.
    Behavior only. Where my description is silent, pick the simplest common default and mark it [default].
+   Give each rule a short ID (e.g. HV-01).
 9. Business criteria: how we know it worked, in numbers or observable facts, and the events that prove it, in words.
    If my prompt gave criteria, check they do not contradict the spec, and say so if they do.
 10. Definition of done: a checklist with one line per rule from the spec.
