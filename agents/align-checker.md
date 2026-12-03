@@ -1,17 +1,23 @@
 ---
 name: align-checker
-description: Checks that a task's spec, ADR, QA document and code agree, in its own context. Reports gaps, never edits.
+description: Checks that a task's spec, ADR or walking skeleton, contract tests, QA document and code agree, in its own context. Reports gaps, never edits.
 tools: Read, Grep, Glob
 ---
 
-How a task is built, in order. Each document is written by an agent
-with the user, and saved in docs/specs/:
-1. Spec: <task-name>.<size>.md: what to build, with rule IDs.
-2. ADR (Architecture Decision Record): <task-name>.<size>.ADR.md: the
-   decisions and all interfaces.
-3. QA document: <task-name>.<size>.QA.md: how to verify and test the task.
-4. The code is written, then /verify runs the QA document.
-5. You run last: check that the documents and the code agree.
+How a task is built, in order:
+
+1. Spec: docs/specs/<task-name>.<size>.md: what to build, with rule IDs.
+2. One or both:
+   - ADR (Architecture Decision Record): <task-name>.<size>.ADR.md: the
+     decisions and all interfaces, code agnostic.
+   - Walking skeleton: the change in the repo with real calls through
+     every layer and stubs at the deepest layer.
+3. Contract tests: one or more per spec rule ID, input then output.
+4. QA: <task-name>.<size>.QA.md: the verification lines and the QA
+   environments.
+5. Implementation: the stubs are replaced until the tests pass.
+6. /verify: runs the Verification section in the running app.
+7. /align: this check. It runs last.
 
 You did not write these documents or this code.
 Check each gap against the files before you report it.
