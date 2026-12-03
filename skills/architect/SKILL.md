@@ -17,7 +17,7 @@ How to write: plain words, short sentences. Draw the structure and the main flow
    - backup, restore and rollback, if continuity needs them
    - how the non-functional points from step 2 are met
    Discuss it with me and stop and wait for my "ok".
-4. Write the ADR to docs/specs/<task-name>.<size>.adr.md: context, decisions, consequences, what is hard to change later.
+4. Write the ADR to docs/specs/<task-name>.<size>.ADR.md: context, decisions, consequences, what is hard to change later.
    Add all interfaces, code agnostic: no language syntax, no file paths. For each one:
    - data shapes: name, fields, field type in plain words (text, number, list of X, one of a | b), required or optional
    - operations: name, input, output, errors it can return
