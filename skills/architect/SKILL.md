@@ -15,7 +15,8 @@ How to write: plain words, short sentences. Diagrams go in an HTML page next to 
    - how to turn it off if it breaks: a feature flag, or why none is needed (for example, nothing calls it yet).
      Do not plan a revert: by the time something breaks, other commits are on top of it. Turn it off, then fix forward.
    - what verification needs (running app, sign-in, test data); a missing piece is a separate issue, done first
-   - the size: one small task, one medium task, or several issues
+   - the size: one small task, or the smallest issues that can each be released on its own.
+     "Medium" is not a final answer: if a task is medium, show how it splits into smaller releasable issues and let me choose.
    Check it against these rules, and name any it breaks and why:
    - each piece of state has one owner
    - each task has one way to do it
@@ -34,7 +35,8 @@ How to write: plain words, short sentences. Diagrams go in an HTML page next to 
    - each issue leaves the product working when it is released
    - no two issues change the same code; if two need the same code, it is one issue, or a shared issue that comes first
    - each issue names its rule IDs; every rule ID belongs to exactly one issue
-   - the order: which issue needs which first
+   - the order: which issue needs which first. An issue's skeleton starts only after the skeletons of the issues it needs are approved.
+     Issues that need nothing from each other get their skeletons in parallel.
    - each issue that changes existing behavior ships behind a feature flag when it can, off until the change is complete.
      A data model or contract change cannot: say so, and say how it is fixed forward.
    Write one spec per issue, docs/specs/<name>.<issue-id>.md, so an agent working on one issue does not touch another:
