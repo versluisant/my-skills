@@ -1,53 +1,42 @@
 ---
 name: spec-first
-description: Use for /spec-first or when I start a new task. Shapes my rough description into a confirmed understanding, a chosen approach, a size and a checked spec with business criteria and a definition of done. No architecture, no types, no code.
+description: Use for /spec-first on an accepted Linear issue. Confirms the understanding, checks it against what is already built, chooses the approach and writes a spec with rule IDs, business criteria and a definition of done. No size, no architecture, no code.
 ---
 
 The goal is to ship as fast as possible. Prefer the smallest version that is still useful.
 
 How to write: so I can hold the feature in my head and picture it.
+
 - Plain words, short sentences, no jargon I did not use.
 - Show one concrete example: who does what, step by step, and what they see.
-- Do not draw sketches or diagrams in the console. Describe what I would see in words.
-  If a picture would really help, offer to make an HTML page instead.
+- Do not draw diagrams in the console. If a picture would really help, offer an HTML page.
 - Tables to compare. Lists for steps. No long paragraphs.
 
-Part 1: understanding
+Start from the Linear issue I name. It is accepted, but it may not be fully shaped: steps 1-4 find and fill what is missing.
+Work on the issue's git branch (Linear gives its name). The spec is written to git. Shaping stays in the issue.
 
-1. If the repo has code related to the task, read it first. If it is empty, say so in one line.
-2. Say how you understand the task:
+1. Read the issue, then the code related to it. Do not report the code. Use it in steps 2 and 3.
+   If there is no related code, say so in one line.
+2. Say how you understand the request:
    - goal: one sentence
    - who it is for, what problem it solves for them, what changes for them after it ships
-   - what must be built, and what is out of scope, in 2-3 sentences
-3. If there is existing code: list contradictions with it and what the change could break.
+   - what is in scope and what is out of scope, in 2-3 sentences
+3. Check it against what is already built: list what the request contradicts, duplicates, or could break.
+   Mark what the issue does not answer: what goes wrong today without it, who exactly, what is out of scope.
 4. Ask at most 5 questions: only those where a different answer changes the understanding most. Everything else is your [default].
-   Stop and wait for my answers and "ok". Do not list or discuss approaches before it.
-
-Part 2: the approach
-
-5. List the real approaches, not only the 2-3 you like. For each:
-   - how it works, in 1-2 lines
-   - compromises: what I gain, what I lose
-   - non-functional limits only if they rule this approach in or out (e.g. too slow, too costly)
-   - resources involved: code (which packages, routes, tools), data (tables), cloud, external services, UI
-   - size, from those resources: small (one PR), medium (a few PRs, one feature), epic (must be split)
-   - what from Part 1 it makes harder or impossible
-   Show them side by side. Check facts you are not sure of before you list them.
-6. Discuss the approaches with me, one question at a time, until one is left.
-   When cutting something from the scope removes resources or lowers the size, say so: scope can shrink to fit an approach.
-7. If the chosen approach is epic:
-   - First try to shrink it to medium: name what to cut or postpone, and what I lose without it.
-   - If it cannot shrink without losing what makes it useful, propose a split: parts in order, each one usable on its own, each with its size.
-     We spec only the first part now; the others are saved as next parts.
-
-Part 3: the spec
-
-8. Write the spec for the scope that is left: operations in plain words, with rules, edge cases and errors for each.
+   Stop and wait for my answers and "ok".
+   If my answers change the problem, the scope or a decision, update the issue description in Linear.
+5. Approaches: show the real ones in one table: how each works for the user in 1-2 lines, and what I gain and lose. No technical design: that belongs to /architect.
+   Check facts you are not sure of first. Discuss them with me one question at a time until one is left.
+6. Write the spec: operations in plain words, with rules, edge cases and errors for each.
    Behavior only. Where my description is silent, pick the simplest common default and mark it [default].
-9. Business criteria: how we know it worked, in numbers or observable facts, and the events that prove it, in words.
-   If my prompt gave criteria, check they do not contradict the spec, and say so if they do.
-10. Definition of done: a checklist with one line per rule from the spec.
-11. Stop and wait for my "ok". Then save to docs/specs/<task-name>.<size>.md (e.g. docs/specs/agent-push.medium.md):
-    the understanding, the chosen approach, its resources, what was cut or postponed, the next parts if split, the spec, the business criteria and the definition of done.
+   Give each rule a short ID (e.g. HV-01).
+   YAGNI: cut every rule, field, option or control that nothing uses in this release, even a disabled one.
+   The spec does not mention later work. Later work is its own Linear issue in Triage.
+7. Business criteria: how we know it did what the business wanted, in numbers or observable facts, and the events that prove it, in words.
+8. Definition of done: one line per rule ID.
+9. Stop and wait for my "ok". Then save it as docs/specs/<name>.md, with no size in the name: /architect adds the size.
+   It holds the issue link, the chosen approach, what was cut, the spec, the business criteria and the definition of done.
+   Commit it on the issue's branch. Link the file in the issue.
 
-No parts of the system, data flows, types or contracts. Those belong to /architect.
+No size, no parts of the system, no data flows, no types, no tests, no environments. Those belong to /architect.
