@@ -15,8 +15,9 @@ How to write: plain words, short sentences. Diagrams go in an HTML page next to 
    - how to turn it off if it breaks: a feature flag, or why none is needed (for example, nothing calls it yet).
      Do not plan a revert: by the time something breaks, other commits are on top of it. Turn it off, then fix forward.
    - what verification needs (running app, sign-in, test data); a missing piece is a separate issue, done first
-   - the size: one small task, or the smallest issues that can each be released on its own.
-     "Medium" is not a final answer: if a task is medium, show how it splits into smaller releasable issues and let me choose.
+   - the size: one task, or several issues. Split only when each part is a feature a user can use alone, with its own value.
+     Never split one feature into technical parts. A big feature stays one task: its work goes in steps (data, API, frontend),
+     each with its own skeleton and implementation.
    Check it against these rules, and name any it breaks and why:
    - each piece of state has one owner. For each new thing, say who owns it, the other possible owner, and why not.
      Do not write code for flexibility.
@@ -31,7 +32,7 @@ How to write: plain words, short sentences. Diagrams go in an HTML page next to 
    If it is one task, do not split: the original issue is the task. Save the page as docs/specs/<name>.<size>.architecture.html,
    rename the spec to docs/specs/<name>.<size>.md, commit. Say: this is one base issue: I approve its skeleton, then the implementation runs,
    and I switch to another task. Stop here.
-   Each issue will get its own /skeleton, in three steps (data, API, frontend), and I approve each step. The main job of this step is a split where no two issues overlap,
+   Each issue will get its own /skeleton, in steps (data, API, frontend). I approve each step as a PR, then its implementation runs. The main job of this step is a split where no two issues overlap,
    so their skeletons can be written in parallel and I approve each one without waiting for one design of everything.
    Split the work into the smallest Linear issues that can each be released on its own, under the original issue:
    - each issue leaves the product working when it is released
