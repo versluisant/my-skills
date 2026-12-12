@@ -13,7 +13,10 @@ How to write: plain words, short sentences.
 2. One step per run, in this order: data, then API, then frontend.
    A step starts only after the step before it is approved.
    Skip a step the issue does not need (for example, no data change: start at API).
-3. Write the contracts of the step in the repo, in the project's conventions.
+3. Frontend only: first draw each screen in the look of the live app, with an action table (You do / It calls / You see),
+   using only approved API contracts. No React. Put it on the review page (step 4) and wait for my "ok" before any code.
+   Data and API start here: the contracts are the review.
+   Write the contracts of the step in the repo, in the project's conventions.
    The layers must follow the project's technical documentation (docs/development/): read it first, use its layers, names and file rules.
    - Data = the database and the repository.
      Tables and migration, entity types, repository function signatures, history event types.
@@ -21,11 +24,11 @@ How to write: plain words, short sentences.
      - The service has its model types and function signatures. Each function has a comment: what it calls, in what order,
        and which error it throws for which rule ID. The body throws "not implemented".
      - The controller, route and tool have the input, output, errors and who may call.
-   - Frontend = the UI client, the hook and the page.
+   - Frontend = the UI client, the hook and the page. Written only after the screens are approved.
      The client and hook have their types and function signatures, built only on approved API contracts.
    Every function body throws "not implemented". No fake data, no business checks.
    Existing behavior keeps working. If a changed interface breaks old tests, update them.
-4. Write one review page next to the spec, grouped by operation. I review the page, not the code.
+4. Write one review page next to the spec (for the frontend: before step 3's code), grouped by operation. I review the page, not the code.
    The page is for review only. It is not kept in sync afterwards.
    - Data: each model with the operations that use it; later users get one line each.
      Database changes as HTML tables: the existing table, with the added columns marked.
