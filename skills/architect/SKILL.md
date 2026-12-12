@@ -29,15 +29,17 @@ How to write: plain words, short sentences. Diagrams go in an HTML page next to 
 
 2. After my "ok", split the work.
    If it is one task, do not split: the original issue is the task. Save the page as docs/specs/<name>.<size>.architecture.html,
-   rename the spec to docs/specs/<name>.<size>.md, commit. Stop here.
+   rename the spec to docs/specs/<name>.<size>.md, commit. Say: this is one base issue: I approve its skeleton, then the implementation runs,
+   and I switch to another task. Stop here.
    Each issue will get its own /skeleton, in three steps (data, API, frontend), and I approve each step. The main job of this step is a split where no two issues overlap,
    so their skeletons can be written in parallel and I approve each one without waiting for one design of everything.
    Split the work into the smallest Linear issues that can each be released on its own, under the original issue:
    - each issue leaves the product working when it is released
    - no two issues change the same code; if two need the same code, it is one issue, or a shared issue that comes first
    - each issue names its rule IDs; every rule ID belongs to exactly one issue
-   - the order: which issue needs which first. An issue's skeleton starts only after the skeletons of the issues it needs are approved.
-     Issues that need nothing from each other get their skeletons in parallel.
+   - the order: mark each issue "base" (needs nothing) or "needs <issue>". An issue's skeleton starts only after the issues it needs
+     are merged to main. Approved contracts are not enough.
+     Base issues need nothing from each other, so I can approve their skeletons one after another while the implementations run.
    - each issue that changes existing behavior ships behind a feature flag when it can, off until the change is complete.
      A data model or contract change cannot: say so, and say how it is fixed forward.
    Write one spec per issue, docs/specs/<name>.<issue-id>.md, so an agent working on one issue does not touch another:
@@ -46,5 +48,10 @@ How to write: plain words, short sentences. Diagrams go in an HTML page next to 
    - the modules it changes
    - the other issues: one line each, with the modules they change; this issue must not change those
    Move the rules, do not copy them: the parent spec docs/specs/<name>.md keeps the goal, the chosen approach,
-   the business criteria and the list of issues with links to their specs.
+   the business criteria, the list of issues with links to their specs, and the work order.
+   Write the work order in the parent spec and on the page, so I know in advance what happens and when. Each line says:
+   the issue, base or needs <issue>, the steps its skeleton needs (data, API, frontend), and what I do.
+   Use this pattern: "I approve the skeleton, then the implementation runs, and I switch to the next issue that is ready."
+   Show the moments in time. Example: 1. I approve A. A is implemented. 2. I approve B. B is implemented.
+   3. A is merged: A1 and A2 start their skeletons, in parallel. 4. B is merged: B1 starts its skeleton.
    Link each issue spec in its Linear issue. Save the page as docs/specs/<name>.architecture.html. Commit.
