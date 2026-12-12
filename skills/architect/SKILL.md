@@ -1,6 +1,6 @@
 ---
 name: architect
-description: Use for /architect on a Linear issue whose spec is approved. Gives the overall architecture, then splits the work into the smallest Linear issues that can each be released alone. No code.
+description: Use for /architect on a Linear issue whose spec is approved. Gives the overall architecture. If the work is several features, splits it into one Linear issue per feature. No code.
 ---
 
 How to write: plain words, short sentences. Diagrams go in an HTML page next to the spec. Never draw diagrams in the console.
@@ -28,24 +28,15 @@ How to write: plain words, short sentences. Diagrams go in an HTML page next to 
    No table columns, indexes, migrations or library names.
    Stop and wait for my "ok".
 
-2. After my "ok", split the work.
-   If it is one task, do not split: the original issue is the task. Save the page as docs/specs/<name>.<size>.architecture.html,
-   rename the spec to docs/specs/<name>.<size>.md, commit. Stop here.
-   Each issue will get its own /skeleton, in steps (data, API, frontend). I approve each step as a PR, then its implementation runs. The main job of this step is a split where no two issues overlap,
-   so their skeletons can be written in parallel and I approve each one without waiting for one design of everything.
-   Split the work into the smallest Linear issues that can each be released on its own, under the original issue:
-   - each issue leaves the product working when it is released
-   - no two issues change the same code; if two need the same code, it is one issue, or a shared issue that comes first
-   - each issue names its rule IDs; every rule ID belongs to exactly one issue
-   - the order: mark each issue "needs nothing" or "needs <issue>". An issue's skeleton starts only after the issues it needs
-     are merged to main.
-   - each issue that changes existing behavior ships behind a feature flag when it can, off until the change is complete.
-     A data model or contract change cannot: say so, and say how it is fixed forward.
-   Write one spec per issue, docs/specs/<name>.<issue-id>.md, so an agent working on one issue does not touch another:
-   - the whole: the goal in 2-3 lines, and links to the parent spec and the architecture page
-   - this issue: its rules with their IDs, edge cases and errors, and its definition of done, moved from the parent spec
-   - the modules it changes
-   - the other issues: one line each, with the modules they change; this issue must not change those
-   Move the rules, do not copy them: the parent spec docs/specs/<name>.md keeps the goal, the chosen approach,
-   the business criteria and the list of issues with links to their specs.
-   Link each issue spec in its Linear issue. Save the page as docs/specs/<name>.architecture.html. Commit.
+2. After my "ok":
+   - One feature: save the page as docs/specs/<name>.architecture.html and commit. The next step is /skeleton.
+   - Several features: split the work into one Linear issue per feature, under the original issue. Each issue:
+     - leaves the product working when it is released
+     - changes no code that another issue changes
+     - names its rule IDs; every rule ID is in exactly one issue
+     - is marked "needs nothing" or "needs <issue>". Its skeleton starts only after the issues it needs are merged to main.
+     Write one spec per issue, docs/specs/<name>.<issue-id>.md, with the goal in 2-3 lines and links to the parent spec and the page,
+     its rules with IDs, edge cases, errors and definition of done (moved from the parent spec, not copied),
+     the modules it changes, and one line about each other issue with the modules it changes.
+     The parent spec docs/specs/<name>.md keeps the goal, the chosen approach, the business criteria and the list of issues with links.
+     Link each issue spec in its Linear issue. Save the page as docs/specs/<name>.architecture.html. Commit.

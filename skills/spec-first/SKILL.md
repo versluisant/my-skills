@@ -35,7 +35,7 @@ Work on the issue's git branch (Linear gives its name). The spec is written to g
    The spec does not mention later work. Later work is its own Linear issue in Triage.
 7. Business criteria: how we know it did what the business wanted, in numbers or observable facts, and the events that prove it, in words.
 8. Definition of done: one line per rule ID.
-9. Stop and wait for my "ok". Then save it as docs/specs/<name>.md, with no size in the name: /architect adds the size.
+9. Stop and wait for my "ok". Then save it as docs/specs/<name>.md.
    It holds the issue link, the chosen approach, what was cut, the spec, the business criteria and the definition of done.
    Commit it on the issue's branch. Link the file in the issue.
 
