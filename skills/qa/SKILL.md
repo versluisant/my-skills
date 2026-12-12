@@ -12,7 +12,7 @@ follow the steps yourself.
    documents they point to), and the repo's existing test and run setup.
    Read nothing from the conversation.
 2. Write the QA document next to the spec, the same name with .QA.md:
-   <name>.<size>.QA.md for one task, <name>.<issue-id>.QA.md for an issue from a split. It starts with a line
+   <name>.QA.md for one feature, <name>.<issue-id>.QA.md for an issue from a split. It starts with a line
    "Skeleton: <commit hash>".
 
    Verification: one line per rule ID of the issue, per analytics event and per
