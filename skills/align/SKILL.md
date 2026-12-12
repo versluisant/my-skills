@@ -19,10 +19,11 @@ Plan mode (a spec and its architecture page, no skeleton yet):
    each needs first.
 
 Issue mode, before code (skeleton and tests exist, no implementation):
-1. Every rule ID of the issue has a line in the Verification section and at
-   least one contract test named with the ID.
-2. Every analytics event and every continuity decision of the issue has
-   a line in the Verification section.
+1. Every rule ID of the issue has a test case on the review page and at
+   least one test named with the ID. The Verification section is written
+   later by /qa: do not report it missing.
+2. Every analytics event and every continuity decision of the issue is in
+   the contracts. Check the Verification section only if it exists.
 3. The skeleton changes only the modules the issue owns.
 4. Contract tests test only through the interfaces, never how the code
    works inside.

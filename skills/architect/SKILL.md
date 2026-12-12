@@ -18,7 +18,8 @@ How to write: plain words, short sentences. Diagrams go in an HTML page next to 
    - the size: one small task, or the smallest issues that can each be released on its own.
      "Medium" is not a final answer: if a task is medium, show how it splits into smaller releasable issues and let me choose.
    Check it against these rules, and name any it breaks and why:
-   - each piece of state has one owner
+   - each piece of state has one owner. For each new thing, say who owns it, the other possible owner, and why not.
+     Do not write code for flexibility.
    - each task has one way to do it
    - callers need to know the least
    - DRY: each piece of knowledge (a rule, a check, a format) is written in one place
@@ -29,7 +30,7 @@ How to write: plain words, short sentences. Diagrams go in an HTML page next to 
 2. After my "ok", split the work.
    If it is one task, do not split: the original issue is the task. Save the page as docs/specs/<name>.<size>.architecture.html,
    rename the spec to docs/specs/<name>.<size>.md, commit. Stop here.
-   Each issue will get its own /skeleton, which I approve. The main job of this step is a split where no two issues overlap,
+   Each issue will get its own /skeleton, in three steps (data, API, frontend), and I approve each step. The main job of this step is a split where no two issues overlap,
    so their skeletons can be written in parallel and I approve each one without waiting for one design of everything.
    Split the work into the smallest Linear issues that can each be released on its own, under the original issue:
    - each issue leaves the product working when it is released
